@@ -33,3 +33,41 @@ If you have any problems using this template, please use the discussions tab or 
 ### Contributing ###
 
 Please reference the adafruit contributing guidelines and code of conduct for a general guidance of what is expected from contributors. This template is not sponsored by or used by Adafruit directly, and there is no affiliation other than it being based on the way Adafruit deploys Arduino libraries. 
+
+
+---
+
+## IceDuino FPGA Programming Library Usage
+
+This library provides Arduino support for programming FPGAs with IcePython compatibility.
+
+### Converting FPGA Binary Files to C Header Files
+
+To embed FPGA bitstreams into your Arduino project, use the provided Python script to convert FPGA binary files into C-style header files.
+
+```bash
+python fpga_bin_to_header.py <input_binary_file> <output_header_file.h> <array_name>
+```
+
+- `<input_binary_file>`: The FPGA binary bitstream file.
+- `<output_header_file.h>`: The generated C header file containing the FPGA bitstream array.
+- `<array_name>`: The C array variable name to hold the bitstream data.
+
+Include the generated header file in your Arduino project and use the array to program the FPGA.
+
+### Example
+
+```cpp
+#include "your_bitstream_header.h"
+
+// Use the array your_bitstream_header and your_bitstream_header_len to program FPGA
+```
+
+### Notes
+
+- Make sure Python 3 is installed to run the conversion script.
+- This allows easy embedding of FPGA bitstreams into Arduino sketches.
+
+---
+
+Please refer to the existing sections for library setup, building, and contributing guidelines.
