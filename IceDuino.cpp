@@ -64,3 +64,13 @@ void IceDuino::close() {
 void IceDuino::set_cs(bool val) {
     digitalWrite(_csPin, val ? HIGH : LOW);
 }
+
+// Program FPGA by writing bitstream data over SPI
+void IceDuino::program_fpga(const uint8_t *bitstream, size_t length) {
+    digitalWrite(_csPin, LOW);
+    for (size_t i = 0; i < length; ++i) {
+        SPI.transfer(bitstream[i]);
+    }
+    digitalWrite(_csPin, HIGH);
+}
+
